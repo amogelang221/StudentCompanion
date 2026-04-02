@@ -1,0 +1,12 @@
+{% extends 'companion/base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Wellness Check-in</h2>
+    <p>Take a moment to reflect on how you're feeling.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Submit</button>
+    </form>
+</div>
+{% endblock %}

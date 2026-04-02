@@ -1,0 +1,20 @@
+{% extends 'companion/base.html' %}
+{% block content %}
+<h2>Good morning! Here's your day.</h2>
+<div class="card">
+    <h3>Tasks Due</h3>
+    {% if tasks %}
+        {% for task in tasks %}
+        <p>📌 {{ task.title }} — Due: {{ task.due_date }}</p>
+        {% endfor %}
+    {% else %}
+        <p>No pending tasks. Great job! 🎉</p>
+    {% endif %}
+    <a href="/add-task/" class="btn">+ Add Task</a>
+</div>
+<div class="card">
+    <h3>Wellness</h3>
+    <p>How are you feeling today?</p>
+    <a href="/wellness/" class="btn-outline">Check In</a>
+</div>
+{% endblock %}
